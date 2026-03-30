@@ -1,24 +1,46 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
 @layer utilities {
   .h-70vh {
     height: 70vh;
   }
+
   .h-80vh {
     height: 80vh;
   }
 }
 
 .custom-loader {
-  width: 50px;
-  height: 50px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  border: 8px solid;
-  border-color: #766df4 #0000;
-  animation: s1 1s infinite;
+  border: 6px solid;
+  border-color: #0f172a transparent #38bdf8 transparent;
+  animation: spin 0.9s linear infinite;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.22);
 }
-@keyframes s1 {
+
+.custom-loader-dark {
+  border-color: #e2e8f0 transparent #2dd4bf transparent;
+  box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.3);
+}
+
+@keyframes spin {
   to {
-    transform: rotate(0.5turn);
+    transform: rotate(1turn);
   }
 }
